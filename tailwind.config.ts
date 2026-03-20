@@ -9,8 +9,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        "pastel-pink": "#FFD6E0",
+        "pastel-blue": "#C8E6FF",
+        "pastel-yellow": "#FFF3C8",
+        "deep-navy": "#1A2744",
+        "deep-navy-light": "#243352",
+      },
+      fontFamily: {
+        sans: ['"Noto Sans KR"', "sans-serif"],
       },
     },
   },

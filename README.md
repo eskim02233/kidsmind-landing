@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KidsMind Landing Page
+
+KidsMind 앱의 랜딩 페이지(홈페이지)입니다.
+
+## Tech Stack
+
+- **Framework:** Next.js 14 (App Router) + TypeScript
+- **Styling:** Tailwind CSS
+- **Animation:** Framer Motion
+- **Font:** Noto Sans KR (Google Fonts)
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- npm
+
+### Installation
+
+```bash
+# 의존성 설치
+npm install
+
+# 환경변수 설정
+cp .env.local.example .env.local
+# .env.local 파일을 편집하여 실제 값을 입력하세요
+```
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+[http://localhost:3000](http://localhost:3000) 에서 확인할 수 있습니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Description |
+|----------|-------------|
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 측정 ID |
+| `NEXT_PUBLIC_META_PIXEL_ID` | Meta (Facebook) Pixel ID |
+| `NEXT_PUBLIC_GOOGLE_PLAY_URL` | Google Play 스토어 앱 URL |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/
+  layout.tsx          # Root layout (fonts, metadata, analytics)
+  page.tsx            # Main landing page
+  globals.css         # Global styles + Tailwind
+components/
+  GNB.tsx             # Sticky navigation bar
+  HeroSection.tsx     # Hero banner with CTA
+  ProblemSolution.tsx # 4-block problem/solution section
+  SocialProof.tsx     # Expert quote + review carousel
+  FinalCTA.tsx        # Final download CTA
+  Footer.tsx          # Footer
+  QRCode.tsx          # QR code (PC only)
+  DownloadButtons.tsx # Google Play + Apple Store buttons
+  HeroIllustration.tsx # SVG/CSS hero illustration
+lib/
+  analytics.tsx       # GA4 + Meta Pixel integration
+docs/
+  PRD.md              # Product Requirements Document
+```
